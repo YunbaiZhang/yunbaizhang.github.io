@@ -111,7 +111,8 @@ try {
   .paper-links a,.all-papers { color:var(--blue); text-decoration-color:var(--underline) }
   .paper-links a:hover,.all-papers:hover { text-decoration-color:currentColor }
   #papers { margin-top:2.2rem }
-  #preprints { margin-top:1.65rem }
+  #preprints, #paper-review { margin-top:1.65rem }
+  #paper-review { margin-bottom:2rem; break-inside:avoid }
   .conference { color:var(--heading); font-weight:600; font-style:normal }
   .award a { text-decoration-color:transparent }
   .award a:hover { text-decoration-color:currentColor }
@@ -132,13 +133,13 @@ try {
   .paper-links a:hover { text-decoration:underline }
   footer { display:flex; justify-content:space-between; align-items:baseline; gap:.55rem; flex-wrap:wrap;
     border-top:1px solid var(--rule); font-size:.89rem; padding:1.15rem 0; color:var(--muted); margin-top:.3rem }
-  @media (max-height:710px) and (min-width:821px) {
+  @media (max-height:750px) and (min-width:821px) {
     .portrait { width:10rem }
     .menu { margin-top:1rem; gap:.1rem }
     .theme { margin-top:.4rem }
     .sidebar { top:1rem }
   }
-  @media (max-height:580px) { .sidebar {position:static} }
+  @media (max-height:620px) { .sidebar {position:static} }
   @media (max-width:990px) {
     .frame { width:92% }
     .layout { grid-template-columns:12.5rem minmax(0,1fr); gap:2.7rem }
@@ -185,7 +186,7 @@ try {
     #service { padding: .87rem .95rem .92rem 1.83rem; font-size:.952rem; line-height:1.58; margin-top:1.15rem }
     #service::before { width:.37rem; height:.37rem; left:.84rem; top:1.45rem }
     #papers { margin-top:1.72rem }
-    #preprints { margin-top:1.2rem }
+    #preprints, #paper-review { margin-top:1.2rem }
     .paper-links a { padding:.18rem 0 }
     article h3 { font-size:1.095rem }
     .paper-head { margin-bottom:1rem }
@@ -197,6 +198,9 @@ try {
     .menu a { font-size:.875rem }
     .menu { justify-content:space-between; gap:0 .4rem }
 
+  }
+  @media (max-width:350px) {
+    .menu { display:grid; grid-template-columns:1fr 1fr }
   }
   @media print {
     :root { color-scheme:light!important; --paper:white!important; --heading:black!important; --type:black!important; --soft:#222!important; --muted:#444!important; --rule:#aaa!important; --blue:black!important; --copper:black!important; --panel:#fff!important }
@@ -252,6 +256,7 @@ try {
         <a href="#about" aria-current="location"><span>About<span class="wide"> Me</span></span></a>
         <a href="#papers"><span><span class="wide">Selected </span>Papers</span></a>
         <a href="#preprints">Preprints</a>
+        <a href="#paper-review">Paper Review</a>
       </nav>
       <button class="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
         <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round">
@@ -267,9 +272,6 @@ try {
         <h2 id="about-title">About Me</h2>
         <p>I’m a Senior Applied Scientist at <a href="https://corporate.vanguard.com/">Vanguard</a>. I have <strong>7+ years of industry experience</strong> in AI and machine learning. My work focuses on AI agents for information extraction and search, as well as recommender systems and decision engines for financial advisors.</p>
         <p>Previously, I worked as a Data and Applied Scientist at <a href="https://www.microsoft.com/">Microsoft</a>. I hold an M.S. in Data Science from <a href="https://datascience.columbia.edu/">Columbia University</a>.</p>
-        <aside id="service" aria-label="Peer review">
-          <p>I’ve completed <strong>70+ peer reviews</strong> for venues including WWW 2027, ICLR 2026, the <a href="https://aclanthology.org/2026.acl-industry.0.pdf#page=9&amp;search=Yunbai" title="ACL 2026 Industry Track reviewer list · page ix (PDF)">ACL 2026 Industry Track</a>, and ACM ICAIF 2026. I’ve also reviewed for <a href="https://aclanthology.org/2026.finnlp-1.0.pdf#page=7&amp;search=Yunbai" title="FinNLP reviewer list · page vii (PDF)">FinNLP at EMNLP 2026</a> and for workshops at ICML, KDD, IJCAI, and NeurIPS.</p>
-        </aside>
       </section>
       <section id="papers" aria-labelledby="papers-title">
         <div class="paper-head">
@@ -339,6 +341,12 @@ try {
             <a href="https://arxiv.org/pdf/2611.40358">PDF</a>
           </div>
         </article>
+      </section>
+      <section id="paper-review" aria-labelledby="review-title">
+        <h2 id="review-title">Paper Review</h2>
+        <div id="service">
+          <p>I’ve completed <strong>70+ peer reviews</strong> for venues including WWW 2027, ICLR 2026, the <a href="https://aclanthology.org/2026.acl-industry.0.pdf#page=9&amp;search=Yunbai" title="ACL 2026 Industry Track reviewer list · page ix (PDF)">ACL 2026 Industry Track</a>, and ACM ICAIF 2026. I’ve also reviewed for <a href="https://aclanthology.org/2026.finnlp-1.0.pdf#page=7&amp;search=Yunbai" title="FinNLP reviewer list · page vii (PDF)">FinNLP at EMNLP 2026</a> and for workshops at ICML, KDD, IJCAI, and NeurIPS.</p>
+        </div>
       </section>
       <footer>
         <div class="footer-contact">
